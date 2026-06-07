@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "hoa-static-home",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

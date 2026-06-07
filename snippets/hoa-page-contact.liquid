@@ -1,0 +1,136 @@
+
+
+    <main class="contact-page fade-in-on-scroll">
+        <div class="contact-container">
+            <div class="contact-header fade-in-up">
+                <div class="contact-eyebrow">Contact House of Abyrsa</div>
+                <h1>Let's Create Something Meaningful Together</h1>
+                <br>
+                <p>Whether you have questions, a collaboration idea, or just want to say hello <br> — we'd love to hear from you.</p>
+                <div class="hero-badges contact-hero-badges">
+                    <span class="hero-badge">Custom Orders</span>
+                    <span class="hero-badge">Collaborations</span>
+                    <span class="hero-badge">General Queries</span>
+                </div>
+                <p class="contact-response-note">We typically reply within a day</p>
+            </div>
+
+            <div class="contact-grid">
+                {% form 'contact', class: 'contact-form fade-in-on-scroll shopify-contact-form', id: 'ContactForm', data-shopify-contact: 'true' %}
+                    <div class="contact-form-header">
+                        <div class="contact-form-eyebrow">Start the Conversation</div>
+                        <h2>Tell us what you're looking for</h2>
+                        <p>Custom orders, collaborations, and product questions are all welcome.</p>
+                    </div>
+                    {% if form.posted_successfully? %}
+                        <div class="shopify-contact-form__status shopify-contact-form__status--success">Thank you. Your message has been sent and will be delivered through Shopify.</div>
+                    {% endif %}
+                    {% if form.errors %}
+                        <div class="shopify-contact-form__status shopify-contact-form__status--error">{{ form.errors | default_errors }}</div>
+                    {% endif %}
+                    <div class="form-group">
+                        <label class="form-label" for="name">Your Name</label>
+                        <input id="name" name="contact[name]" type="text" class="form-input" placeholder="Your full name" value="{{ form.name | escape }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email Address</label>
+                        <input id="email" name="contact[email]" type="email" class="form-input" placeholder="name@example.com" value="{{ form.email | escape }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="subject">How can we help?</label>
+                        <select id="subject" name="contact[subject]" class="form-input" required>
+                            <option value="">Choose an option</option>
+                            <option value="Custom Order">Custom order</option>
+                            <option value="Collaboration">Collaboration</option>
+                            <option value="Product Question">Product question</option>
+                            <option value="General Enquiry">General enquiry</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="message">Message</label>
+                        <textarea id="message" name="contact[body]" class="form-textarea" placeholder="Share a few details about what you need" required>{{ form.body | escape }}</textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary form-submit form-submit--full">Start the Conversation</button>
+                {% endform %}
+
+                <aside class="contact-sidebar fade-in-on-scroll">
+                    <section class="contact-side-card contact-side-card--direct">
+                        <h3>Reach us directly</h3>
+                        <div class="contact-direct-row">
+                            <div class="contact-info-label">Email</div>
+                            <a href="mailto:houseofabyrsa@gmail.com">houseofabyrsa@gmail.com</a>
+                        </div>
+                        <div class="contact-direct-row">
+                            <div class="contact-info-label">Phone</div>
+                            <a href="tel:+919784302377">+91 9784302377</a>
+                        </div>
+                        <div class="contact-direct-row">
+                            <div class="contact-info-label">Studio Address</div>
+                            <address>
+                                House of Abyrsa<br>
+                                Jodhpur, Rajasthan, India
+                            </address>
+                        </div>
+                    </section>
+
+                    <section class="contact-side-card contact-side-card--alt">
+                        <h3>Follow us</h3>
+                        <p>Get studio updates, new launches, and behind-the-scenes moments.</p>
+                        <a href="https://www.instagram.com/houseofabyrsa/" class="contact-instagram-link" title="Instagram" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="3" y="3" width="18" height="18" rx="5" ry="5"></rect>
+                                <circle cx="12" cy="12" r="4"></circle>
+                                <circle cx="17.5" cy="6.5" r="1"></circle>
+                            </svg>
+                            <span>Instagram</span>
+                        </a>
+                    </section>
+
+                    <section class="contact-side-card contact-side-card--notice">
+                        <div class="contact-notice">
+                            <span class="contact-notice-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="9"></circle>
+                                    <path d="M12 7v5l3 2"></path>
+                                </svg>
+                            </span>
+                            <p>We typically reply within a day. For urgent queries, reach us directly by phone.</p>
+                        </div>
+                    </section>
+                </aside>
+            </div>
+
+            <section class="contact-faqs">
+                <div class="contact-form-eyebrow">Common questions</div>
+                <div class="faq-grid">
+                    <div class="faq-card">
+                        <h3>Shipping &amp; Delivery</h3>
+                        <p>Domestic orders arrive in 5 to 7 business days. International shipping varies by region.</p>
+                    </div>
+                    <div class="faq-card">
+                        <h3>Payment Methods</h3>
+                        <p>We accept major cards, PayPal, Apple Pay, and Google Pay.</p>
+                    </div>
+                    <div class="faq-card">
+                        <h3>Care and Maintenance</h3>
+                        <p>Each bag comes with care guidance and access to our repair studio.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 House of Abyrsa. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="/pages/about">About</a>
+                <a href="/pages/products">Products</a>
+                <a href="/pages/collections">Collections</a>
+            </div>
+        </div>
+    </footer>
+
+    
+
+

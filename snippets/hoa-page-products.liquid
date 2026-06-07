@@ -1,0 +1,63 @@
+
+    {% assign hoa_all_products = collections['all'] %}
+
+    <main class="products-page">
+        <div class="products-header fade-in-up">
+            <h1>Shop The Collection</h1>
+      
+        </div>
+
+        <div class="products-container">
+          
+            <section class="products-grid">
+                {% if hoa_all_products != blank and hoa_all_products.products_count > 0 %}
+                    {% paginate hoa_all_products.products by 24 %}
+                        {% for product in hoa_all_products.products %}
+                            {% render 'hoa-product-card', product: product %}
+                        {% endfor %}
+
+                        {% if paginate.pages > 1 %}
+                            <div class="products-pagination">
+                                {% if paginate.previous %}
+                                    <a class="btn btn-secondary" href="{{ paginate.previous.url }}">Previous</a>
+                                {% endif %}
+                                {% if paginate.next %}
+                                    <a class="btn btn-secondary" href="{{ paginate.next.url }}">Next</a>
+                                {% endif %}
+                            </div>
+                        {% endif %}
+                    {% endpaginate %}
+                {% else %}
+                    <div class="products-empty">
+                        <h3>Coming Soon</h3>
+                        <p>Our collection is being carefully curated. Stay tuned — something beautiful is coming soon.</p>
+                    </div>
+                {% endif %}
+            </section>
+
+                        <section class="about-cta-strip fade-in-on-scroll">
+                <div class="about-cta-strip__inner">
+                    <div class="about-cta-strip__copy">
+                        <h2>Looking for something one of a kind?</h2>
+                        <p>Explore our handcrafted collections from Jodhpur.</p>
+                    </div>
+                    <a class="btn btn-primary btn-large" href="/pages/contact">REQUEST A CUSTOM ORDER</a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 House of Abyrsa. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="/pages/about">About</a>
+                <a href="/pages/collections">Collections</a>
+                <a href="/pages/contact">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    
+
+

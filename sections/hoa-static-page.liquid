@@ -1,0 +1,29 @@
+﻿{%- case request.path -%}
+  {%- when '/pages/about' -%}
+    {% render 'hoa-page-about' %}
+  {%- when '/pages/products' -%}
+    {% render 'hoa-page-products' %}
+  {%- when '/pages/collections' -%}
+    {% render 'hoa-page-collections' %}
+  {%- when '/pages/projects' -%}
+    {% render 'hoa-page-projects' %}
+  {%- when '/pages/contact' -%}
+    {% render 'hoa-page-contact' %}
+  {%- else -%}
+    <div class="page-width" style="padding: 3rem 0;">
+      <h2>Page template ready</h2>
+      <p>Assign this template to About, Products, Collections, Projects, and Contact pages.</p>
+    </div>
+{%- endcase -%}
+
+{% schema %}
+{
+  "name": "HOA Static Page",
+  "settings": [],
+  "presets": [
+    {
+      "name": "HOA Static Page"
+    }
+  ]
+}
+{% endschema %}

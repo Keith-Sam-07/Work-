@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="520" viewBox="0 0 700 520" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="700" y2="520" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5F3F0"/>
+      <stop offset="1" stop-color="#D4CEC7"/>
+    </linearGradient>
+  </defs>
+  <rect width="700" height="520" rx="24" fill="url(#bg)"/>
+  <rect x="72" y="72" width="556" height="376" rx="24" fill="#FFFFFF" fill-opacity="0.55" stroke="#B8A889" stroke-opacity="0.6"/>
+  <path d="M262 212C262 183.281 285.281 160 314 160H386C414.719 160 438 183.281 438 212V320H262V212Z" fill="#B8A889" fill-opacity="0.25" stroke="#5D6D7B" stroke-width="3"/>
+  <path d="M305 160V140C305 115.699 324.699 96 349 96H351C375.301 96 395 115.699 395 140V160" stroke="#5D6D7B" stroke-width="3" stroke-linecap="round"/>
+  <path d="M262 246H438" stroke="#5D6D7B" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="350" cy="236" r="10" fill="#5D6D7B"/>
+  <text x="350" y="396" text-anchor="middle" fill="#2C3E50" font-family="Georgia, serif" font-size="34" letter-spacing="3">HOUSE OF ABYRSA</text>
+</svg>

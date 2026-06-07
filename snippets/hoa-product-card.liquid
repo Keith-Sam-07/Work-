@@ -1,0 +1,52 @@
+{%- liquid
+  assign selected_variant = product.selected_or_first_available_variant
+  assign product_descriptor = product.type
+  if product_descriptor == blank
+    assign product_descriptor = product.vendor
+  endif
+  if product_descriptor == blank
+    assign product_descriptor = 'Handcrafted by House of Abyrsa'
+  endif
+  assign product_summary = product.description | strip_html | truncatewords: 18
+-%}
+
+<div class="product-card fade-in-on-scroll">
+  <div class="product-image-wrapper">
+    <a href="{{ product.url }}" class="product-image-link" aria-label="View {{ product.title }}">
+      {% if product.featured_image %}
+        {{ product.featured_image | image_url: width: 800 | image_tag: class: 'product-image', loading: 'lazy', alt: product.title }}
+      {% else %}
+        <div class="product-image placeholder-image">
+          <span class="product-placeholder">{{ product.title }}</span>
+        </div>
+      {% endif %}
+    </a>
+  </div>
+  <div class="product-info">
+    <h3 class="product-name">
+      <a href="{{ product.url }}">{{ product.title }}</a>
+    </h3>
+    <p class="product-material">{{ product_descriptor }}</p>
+    {% if product_summary != blank %}
+      <p class="product-summary">{{ product_summary }}</p>
+    {% endif %}
+    <p class="product-price">{{ product.price | money }}</p>
+    <div class="product-card-actions">
+      {% if product.available %}
+        {% if product.has_only_default_variant %}
+          <form method="post" action="{{ routes.cart_add_url }}" class="product-card-form">
+            <input type="hidden" name="id" value="{{ selected_variant.id }}">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-primary">Add to Cart</button>
+          </form>
+        {% else %}
+          <a class="btn btn-primary" href="{{ product.url }}">Choose Options</a>
+        {% endif %}
+        <a class="btn btn-secondary" href="{{ product.url }}">Buy Now</a>
+      {% else %}
+        <button type="button" class="btn btn-primary" disabled>Sold Out</button>
+        <a class="btn btn-secondary" href="{{ product.url }}">View Details</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
